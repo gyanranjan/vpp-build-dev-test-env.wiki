@@ -12,9 +12,11 @@ Go To /home/<your host login name> and run the below steps
 
 Step 3>
 git clone https://gerrit.fd.io/r/vpp
+
 git checkout tags/v18.10-rc2 -b v18.10-rc2
+
 ##Do not rin install-deps
-make  install-ext-deps build make pkg-deb
+**make  install-ext-deps build pkg-deb**
 
 Step 4> 
 
@@ -37,7 +39,7 @@ jvpp-ioampot
 jvpp-benchmark
 jvpp-acl" | xargs -I {}        mvn install:install-file -Dfile=`pwd`/build-root/build-vpp-native/japi/java/{}-18.10.jar  -DgroupId=io.fd.vpp -DartifactId={} -Dversion=18.10-SNAPSHOT  -Dpackaging=jar  | grep -B3 "FAILURE"  
 
-cd 4.5>
+step 4.5>
 cd build-root
 sudo dpkg -i *.deb
 
