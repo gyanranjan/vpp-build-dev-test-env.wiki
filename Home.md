@@ -1,24 +1,25 @@
 Welcome to the vpp-build-dev-test-env wiki!
+## Build Honeycom Vpp and hc2vpp 
 
-
-Step 1>
+Setup the maven to use opendaylight repository
+***
 cp -n ~/.m2/settings.xml{,.orig} ;  wget -q -O - https://raw.githubusercontent.com/opendaylight/odlparent/master/settings.xml > ~/.m2/settings.xml
 sudo apt-get update
 
-Step 2>
- sudo apt-get install python-ply  python-cffi 
+Go To /home/ubuntu/ws would be where ws can be placed
 
-Go To /home/<your host login name> and run the below steps
+Pull VPP
+***
+# git clone https://gerrit.fd.io/r/vpp
 
-Step 3>
-git clone https://gerrit.fd.io/r/vpp
+# git checkout tags/v18.10-rc2 -b v18.10-rc2
 
-git checkout tags/v18.10-rc2 -b v18.10-rc2
+# make install-deps
+# make  install-ext-deps build pkg-deb
 
-##Do not rin install-deps
-**make  install-ext-deps build pkg-deb**
+## Below is needed by hc2vpp
+***
 
-Step 4> 
 
 echo "jvpp-ioamexport
 jvpp-core
@@ -56,4 +57,4 @@ git checkout tags/v1.18.10-RC1 -b v1.18.10-RC1
 mvn install
 
 Step7>
-/etc/vpp/startup
+/etc/vpp/startup## 
